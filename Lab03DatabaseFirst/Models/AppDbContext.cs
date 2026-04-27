@@ -11,11 +11,12 @@ namespace CompanyApp.Models
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             base.OnConfiguring(optionsBuilder);
-            var config = new ConfigurationBuilder().AddJsonFile("D:\\CsharpProjects\\CompanyApp\\Lab03DatabaseFirst\\Models\\appsettings.json").Build();
+            var config = new ConfigurationBuilder().AddJsonFile("appsettings.json").Build();
             var connString = config.GetSection("constr").Value;
             optionsBuilder.UseSqlServer(connString);
 
-            optionsBuilder.UseLazyLoadingProxies(true);
+            // Lazy Loading only works with virtual navigation properties
+            //optionsBuilder.UseLazyLoadingProxies(true);
 
             optionsBuilder
                 .LogTo(message => Debug.WriteLine(message),

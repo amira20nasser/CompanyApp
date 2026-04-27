@@ -120,6 +120,9 @@ namespace CompanyApp.Migrations
                     b.Property<string>("MGR_SSN")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<decimal?>("Salary")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("gender")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

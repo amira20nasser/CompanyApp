@@ -18,6 +18,7 @@ namespace CompanyApp.Models
         public required Gender gender { get; set; }
         public string? Address { get; set; }
         public string SSN { get; private set; }
+        public decimal? Salary { get; set; }
         public  string? MGR_SSN { get; set; }
         public DateOnly? BDate { get; set; } 
         public int? DeptNum { get; set; } 
@@ -31,7 +32,7 @@ namespace CompanyApp.Models
 
         public override string ToString()
         {
-            return $"Name: {FName} {LName}, Gender: {gender}, DeptId: {DeptNum}, ManagerId: {MGR_SSN ?? "N/A"}";
+            return $"Name: {FName} {LName}, Gender: {gender}, DeptId: {DeptNum}, ManagerId: {MGR_SSN ?? "N/A"}, Salary: {Salary?.ToString("C") ?? "N/A"}";
         }
     }
 
